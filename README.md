@@ -1,56 +1,79 @@
 # Coin Flip Game
 
-A Java desktop game that simulates a coin toss, developed to demonstrate the practical application of GoF design patterns.
+Jogo desktop em Java que simula o lançamento de uma moeda (cara ou coroa), desenvolvido para demonstrar a aplicação prática de padrões de projeto GoF.
 
-## Features
+## Funcionalidades
 
-- Interactive graphical user interface.
-- Random coin toss simulation.
-- Heads or tails selection.
-- Score tracking.
-- Five attempts per game.
-- Game restart functionality.
-- Minimalist dark and gold design.
+- Interface gráfica interativa.
+- Simulação aleatória do lançamento da moeda.
+- Animação da moeda girando antes de revelar o resultado.
+- Escolha entre cara ou coroa.
+- Contagem de pontuação.
+- Cinco tentativas por partida.
+- Botões travados enquanto a moeda gira, indicando quando a jogada acontece.
+- Opção de reiniciar a partida.
+- Visual minimalista em azul-escuro e dourado, com cantos arredondados.
 
-## Design Patterns
+## Padrões de Projeto
 
-### Singleton — Creational Pattern
+### Singleton — Padrão Criacional
 
-Implemented in `GameManager.java` to ensure a single instance responsible for managing the game state, score and attempts.
+Implementado em `GameManager.java` para garantir uma única instância responsável por gerenciar o estado do jogo: pontuação, tentativas e fim de partida.
 
-### Facade — Structural Pattern
+### Facade — Padrão Estrutural
 
-Implemented in `GameFacade.java` to provide a simplified interface between the graphical user interface and the game logic.
+Implementado em `GameFacade.java` para oferecer uma interface simplificada entre a interface gráfica e a lógica do jogo. A tela conversa apenas com a Facade, sem conhecer `Coin` ou `GameManager`.
 
-## Technologies
+## Tecnologias
 
 - Java 17
 - Java Swing
 - IntelliJ IDEA
-- Git and GitHub
+- Git e GitHub
 
-## Project Structure
+## Estrutura do Projeto
 
-| Class | Responsibility |
+| Classe | Responsabilidade |
 |---|---|
-| Main | Application entry point |
-| Coin | Random coin toss |
-| GameManager | Game state management |
-| GameFacade | Simplified access to game operations |
-| GameWindow | Graphical user interface |
+| Main | Ponto de entrada da aplicação |
+| Coin | Sorteio aleatório da moeda |
+| GameManager | Gerenciamento do estado do jogo |
+| GameFacade | Acesso simplificado às operações do jogo |
+| GameWindow | Interface gráfica e animação da moeda |
 
-## How to Run
+## Fluxo de uma Jogada
 
-1. Clone this repository.
-2. Open the project in IntelliJ IDEA.
-3. Configure JDK 17 or higher.
-4. Mark the `src` directory as Sources Root, if necessary.
-5. Run the `Main.java` class.
+1. O jogador clica em **CARA** ou **COROA** na `GameWindow`.
+2. A `GameWindow` chama `GameFacade.play(escolha)`.
+3. A Facade verifica no `GameManager` se a partida já terminou.
+4. A `Coin` sorteia o resultado.
+5. O `GameManager` registra a tentativa e, se houve acerto, soma um ponto.
+6. O resultado volta para a tela, que anima a moeda girando com os botões travados.
+7. Ao fim da animação, a moeda mostra a face sorteada e o placar é atualizado.
 
-## Academic Purpose
+## Como Executar
 
-This project was developed for the Design Patterns course, focusing on software architecture, separation of responsibilities and GoF design patterns.
+### Pelo IntelliJ IDEA
 
-## Author
+1. Clone este repositório.
+2. Abra o projeto no IntelliJ IDEA.
+3. Configure o JDK 17 ou superior.
+4. Marque a pasta `src` como *Sources Root*, se necessário.
+5. Execute a classe `Main.java`.
 
-Eduarda Sorrentino — Systems for Internet student.
+### Pelo terminal
+
+Na pasta `coin-flip-game`:
+
+```
+javac -encoding UTF-8 -d out -sourcepath src src/Main.java
+java -cp out Main
+```
+
+## Finalidade Acadêmica
+
+Este projeto foi desenvolvido para a disciplina de Padrões de Projeto, com foco em arquitetura de software, separação de responsabilidades e padrões de projeto GoF.
+
+## Autoria
+
+Eduarda Sorrentino — estudante de Sistemas para Internet.
